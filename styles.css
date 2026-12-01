@@ -1,0 +1,77 @@
+:root {
+  color-scheme: light;
+  --background: #fff;
+  --panel: #f5f6f7;
+  --edge: #cdd3d8;
+  --control-edge: #77838e;
+  --ink: #202528;
+  --muted: #4c555d;
+  --accent: #254f78;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+.wrap { width: min(100% - 2rem, 59rem); margin-inline: auto; }
+.top { border-bottom: 1px solid var(--edge); }
+.bar, nav, .controls, .modes { display: flex; flex-wrap: wrap; gap: .65rem 1.2rem; align-items: center; }
+.bar { justify-content: space-between; padding-block: .9rem; }
+a { color: var(--accent); text-underline-offset: .22em; }
+.brand { color: var(--ink); font-weight: 700; text-decoration: none; }
+.skip { position: absolute; left: 1rem; top: -6rem; z-index: 2; padding: .6rem; background: var(--background); }
+.skip:focus { top: .5rem; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.intro { padding: 2rem 0 1.5rem; }
+.location { color: var(--muted); margin-top: 0; }
+h1, h2 { margin: 0 0 .5em; line-height: 1.2; }
+h1 { font-size: clamp(2rem, 5vw, 2.75rem); margin-bottom: .25em; }
+h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); }
+h3 { margin: 0; }
+p { max-width: 70ch; }
+section { margin-bottom: 2.5rem; scroll-margin-top: 1rem; }
+section:not(:first-of-type) { padding-top: 1.75rem; border-top: 1px solid var(--edge); }
+.modes { border: 0; padding: 0; margin: 0 0 1rem; min-width: 0; }
+.modes legend { padding: 0 0 .45rem; }
+.modes label { display: flex; align-items: center; gap: .4rem; cursor: pointer; }
+button { border: 1px solid var(--control-edge); border-radius: .2rem; padding: .4rem .7rem; cursor: pointer; background: var(--background); }
+input { accent-color: var(--accent); }
+.viewer, .map-card, article { border: 1px solid var(--edge); background: var(--panel); }
+.viewer { overflow: hidden; }
+.horizon-view { position: relative; background: #334351; }
+canvas { width: 100%; height: clamp(15rem, 40vw, 23rem); display: block; }
+.scene-title { display: flex; flex-wrap: wrap; column-gap: 1rem; align-items: baseline; padding: .55rem 1rem; }
+.scene-title span { color: var(--muted); font-size: .875rem; }
+.horizon-label, .stone-label { position: absolute; background: #222a31; color: #fff; padding: .2rem .4rem; font-size: .875rem; }
+.horizon-label { top: 64%; left: .7rem; transform: translateY(-50%); }
+.stone-label { bottom: 4%; left: 59%; width: max-content; max-width: calc(100% - 1.4rem); transform: translateX(-50%); }
+.scene[data-mode="winter"] .stone-label { left: 50%; }
+.panel { padding: 1rem; }
+.panel p { margin: 0 0 1rem; }
+button { font: inherit; color: var(--ink); }
+button[aria-disabled="true"] { color: var(--muted); cursor: default; border-color: var(--edge); }
+.timeline { flex: 1 1 13rem; display: grid; min-width: 0; }
+.timeline input { width: 100%; margin: 0; height: 1.5rem; }
+.split, .evidence-grid { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.map-card, article { padding: 1rem; margin: 0; }
+.evidence-conclusion { margin-top: 1rem; }
+.map { position: relative; width: min(100%, 22rem); margin: auto; aspect-ratio: 1.2; font-size: .875rem; }
+.map span { position: absolute; }
+.north { top: 1%; left: 2%; font-weight: bold; }
+.axis { left: 14%; width: 72%; top: 50%; border-top: 2px dashed var(--accent); transform: rotate(-35deg); }
+.circle { left: 34%; top: 31%; width: 32%; aspect-ratio: 1; border: 5px dotted var(--muted); border-radius: 50%; }
+.center { left: 50%; top: 50%; width: .45rem; height: .45rem; transform: translate(-50%, -50%); border-radius: 50%; background: var(--ink); }
+.map-heel { left: 75%; top: 30%; width: .6rem; height: .85rem; background: var(--muted); border-radius: .2rem; transform: rotate(-18deg); }
+.heel-caption { top: 39%; right: 0; }
+.map-ne, .map-sw { padding: .18rem .45rem; border: 1px solid var(--edge); }
+.map-ne { top: 7%; right: 0; }
+.map-sw { bottom: 7%; left: 0; }
+.circle-caption { right: 1%; bottom: 19%; }
+.map[data-mode="summer"] .map-ne, .map[data-mode="winter"] .map-sw { background: #e4edf5; border-color: var(--accent); font-weight: bold; }
+figcaption, .citation { color: var(--muted); }
+.sources { padding-left: 1.2rem; }
+.sources li { margin-block: .55rem; overflow-wrap: anywhere; }
+@media (max-width: 45rem) { .split, .evidence-grid { grid-template-columns: 1fr; } }
+@media (max-width: 30rem) {
+  .timeline { flex-basis: 100%; }
+}
+@media (forced-colors: active) {
+  .map[data-mode="summer"] .map-ne, .map[data-mode="winter"] .map-sw { border-color: Highlight; }
+}

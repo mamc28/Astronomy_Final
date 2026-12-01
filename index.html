@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Stonehenge’s solstice sightlines through two interactive horizon illustrations.">
+  <title>Stonehenge & the Solstices | ASTR 2000</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="solstice.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#main">ASTR 2000 Final Project</a>
+      <nav aria-label="Page sections">
+        <a href="#explore">Explore</a>
+        <a href="#orientation">Orientation</a>
+        <a href="#astronomy">Astronomy</a>
+        <a href="#evidence">Evidence</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <header class="intro">
+      <h1>Stonehenge &amp; the Solstices</h1>
+      <p class="location">Salisbury Plain, England</p>
+      <p>From the center of Stonehenge, midsummer sunrise and midwinter sunset lie in opposite directions along the monument’s main axis. Explore both views to see how the stones frame the seasonal sky and what archaeologists can infer about winter gatherings.</p>
+    </header>
+    <section id="explore" aria-labelledby="explore-heading">
+      <h2 id="explore-heading">Explore the sightlines</h2>
+      <fieldset class="modes">
+        <legend>Choose a solstice view</legend>
+        <label><input type="radio" name="mode" value="summer" checked> Summer sunrise</label>
+        <label><input type="radio" name="mode" value="winter"> Winter sunset</label>
+      </fieldset>
+      <noscript><p>Enable JavaScript to switch and animate the views. Both sightlines are described in the orientation section below.</p></noscript>
+      <div class="viewer">
+        <div class="scene" id="scene">
+          <div class="scene-title"><strong id="direction">Facing northeast (NE)</strong><span id="era">Modern sightline · schematic</span></div>
+          <div class="horizon-view">
+            <canvas id="horizon" width="900" height="400" aria-hidden="true"></canvas>
+            <span class="horizon-label">Horizon</span>
+            <span class="stone-label" id="stone-label">Heel Stone</span>
+          </div>
+        </div>
+        <div class="panel">
+          <p id="description" aria-live="polite">From the circle’s center, the midsummer Sun rises just left of the Heel Stone.</p>
+          <div class="controls">
+            <button type="button" id="play" aria-disabled="false">Play</button>
+            <button type="button" id="pause" aria-disabled="true">Pause</button>
+            <button type="button" id="reset">Reset</button>
+            <div class="timeline"><label for="timeline">Illustration progress</label><input id="timeline" type="range" min="0" max="100" value="0" step="1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="orientation" class="split" aria-labelledby="orientation-heading">
+      <div>
+        <h2 id="orientation-heading">One axis, two horizons</h2>
+        <p> Standing at the center of the stone circle, look <strong>northeast</strong> toward the Heel Stone for the summer sunrise. Turning around and looking <strong>southwest</strong> will yield the winter sunset. In prehistory, the sunset would have appeared between the uprights of the tallest trilithon, a structure of two uprights capped by a lintel. One upright still stands today (not the one depicted above).</p>
+        <p>The highlighted end of the axis follows the view selected above.</p>
+      </div>
+      <figure class="map-card">
+        <div class="map" id="map" data-mode="summer" role="img" aria-label="Simplified north-up plan. The solstice axis crosses the stone circle from southwest to northeast. The Heel Stone sits outside the circle near the northeast end.">
+          <span class="north">↑ N</span>
+          <span class="axis"></span><span class="circle"></span><span class="center"></span>
+          <span class="map-heel"></span><span class="heel-caption">Heel Stone</span>
+          <span class="map-ne">NE · Sunrise</span><span class="map-sw">SW · Sunset</span>
+          <span class="circle-caption">Stone circle</span>
+        </div>
+        <figcaption> Overhead view. The dashed line marks the solstice axis.</figcaption>
+      </figure>
+    </section>
+    <section id="astronomy" aria-labelledby="astronomy-heading">
+      <h2 id="astronomy-heading">Why the Sun’s path changes</h2>
+      <p>The Earth’s axis is tilted approximately 23.4° relative to the perpendicular of its orbital plane. As the Earth orbits the Sun throughout the year, this tilt affects how directly sunlight reaches each hemisphere and how many hours of daylight each receives.</p>
+      <p>During the summer solstice, the Northern Hemisphere is tilted the most toward the Sun. As a result, the Sun follows its highest path across the sky at Stonehenge, rising at its northernmost point along the eastern horizon and setting at its northernmost point along the western horizon. This is why the summer solstice is the longest day of the year.</p>
+      <p>During the winter solstice, the opposite occurs. The Northern Hemisphere is tilted the most away from the Sun, causing the Sun to follow its lowest path across the sky. The Sun rises and sets at its southernmost points along the horizon, making the winter solstice the shortest day of the year.</p>
+      <p>These two solstices represent the points in the year when the Sun reaches its greatest distance north or south of the celestial equator. The interactive illustrations above demonstrate how these changes in the Sun’s position relate to the orientation of Stonehenge.</p>
+    </section>
+    <section id="evidence" aria-labelledby="evidence-heading">
+      <h2 id="evidence-heading">Was Stonehenge's alignment intentional?</h2>
+      <p>Although Stonehenge aligns with the summer and winter solstices, this alone does not prove that its builders intended for it to do so. There are several factors we can consider when determining whether an astronomical alignment was intentional.</p>
+      <div class="evidence-grid">
+        <article>
+          <h3>Astronomical Validity</h3>
+          <p><strong>Does the monument line up with observable events in the sky?</strong></p>
+          <p>Stonehenge's main axis aligns with the direction of the sunrise during the summer solstice and the sunset during the winter solstice. This demonstrates a connection between the orientation of the monument and the Sun's movement throughout the year.</p>
+        </article>
+        <article>
+          <h3>Statistical Significance</h3>
+          <p><strong>How often would an alignment this close occur by chance?</strong></p>
+          <p>When looking at prehistoric structures, it is important to consider whether an alignment could have occurred by chance. What makes Stonehenge's alignment particularly interesting is that it occurs along the main axis of the monument rather than between two randomly selected stones.</p>
+        </article>
+        <article>
+          <h3>Practical Usefulness</h3>
+          <p><strong>What could people do with this alignment?</strong></p>
+          <p>The alignment may have allowed the builders of Stonehenge to keep track of seasonal changes throughout the year. Recognizing these changes could have been useful for planning agricultural activities or determining when communities should gather.</p>
+        </article>
+        <article>
+          <h3>Archaeological and Cultural Evidence</h3>
+          <p><strong>What do the stones and nearby excavations tell us?</strong></p>
+          <p>Excavations at nearby Durrington Walls uncovered large amounts of pig and cattle bones. Evidence suggests that these animals were slaughtered during the winter, supporting the possibility that communities gathered around the time of the winter solstice.</p>
+        </article>
+      </div>
+      <article class="evidence-conclusion">
+        <h3>What can we conclude?</h3>
+        <p>When considering these factors together, there is strong evidence to suggest that Stonehenge's alignment with the solstices was intentional. However, while we can observe the astronomical alignment itself, we cannot say with certainty why the builders chose to incorporate it into the monument or what cultural significance it held for them.</p>
+      </article>
+    </section>
+    <section id="sources" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Sources and illustration limits</h2>
+      <p>Solar positions, angles, timing, stone shapes, terrain, and the apparent size of the Sun are schematic and not to scale.</p>
+      <ul class="sources">
+        <li id="source-align"><a href="https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/understanding-stonehenge/">English Heritage · Understanding Stonehenge</a> — the two sightlines and their architectural context.</li>
+        <li id="source-winter"><a href="https://www.english-heritage.org.uk/visit/places/stonehenge/things-to-do/solstice/what-is-the-winter-solstice/">English Heritage · What Is the Winter Solstice?</a> — solstice context and evidence of winter feasting.</li>
+        <li id="source-research"><a href="https://historicengland.org.uk/whats-new/research/back-issues/astronomical-research-at-stonehenge/">Historic England · Astronomical Research at Stonehenge</a> — evidence for astronomical sightlines and open questions.</li>
+        <li id="source-nasa"><a href="https://science.nasa.gov/earth/facts/">NASA · Facts About Earth</a> — Earth’s tilt and the seasons.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
